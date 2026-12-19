@@ -1,26 +1,26 @@
 class Pkgvouch < Formula
   desc "Polyglot pre-install package integrity, provenance, and slopsquatting firewall"
   homepage "https://github.com/apebrahimi/pkgvouch"
-  version "0.1.0"
+  version "0.1.1"
   license "Apache-2.0"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/apebrahimi/pkgvouch/releases/download/v0.1.0/pkgvouch-darwin-arm64"
-      sha256 "7d65f5f1b883944b7ff52f4edf0be43fdad39404f2382b4721abf1b8186b65cb"
+      url "https://github.com/apebrahimi/pkgvouch/releases/download/v0.1.1/pkgvouch-darwin-arm64"
+      sha256 "f461a42fa5e9c146e49b70be5f1f984ad868abb63fa00f55ac663fe574028f44"
     else
-      url "https://github.com/apebrahimi/pkgvouch/releases/download/v0.1.0/pkgvouch-darwin-amd64"
-      sha256 "98c3d1605266de57831251fa45fa000c6f32c34013059d55fcd3fc7a1c433647"
+      url "https://github.com/apebrahimi/pkgvouch/releases/download/v0.1.1/pkgvouch-darwin-amd64"
+      sha256 "87682ea510fdc4ba6dd9fe00fc5e0c7a987440cfada5c57a9b57d67762c64d4a"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/apebrahimi/pkgvouch/releases/download/v0.1.0/pkgvouch-linux-arm64"
-      sha256 "7618624e91d9a0b83e4aa1472caacc10954c9136b7dd93162bc097c23c7818d6"
+      url "https://github.com/apebrahimi/pkgvouch/releases/download/v0.1.1/pkgvouch-linux-arm64"
+      sha256 "345903a041d701b1e04a4b385380388edc71309f1df89a241cc42879539f3424"
     else
-      url "https://github.com/apebrahimi/pkgvouch/releases/download/v0.1.0/pkgvouch-linux-amd64"
-      sha256 "6823a2b9f7318b17ba572e63a11f14e5d6e01e8425051f69d787629cb909f187"
+      url "https://github.com/apebrahimi/pkgvouch/releases/download/v0.1.1/pkgvouch-linux-amd64"
+      sha256 "02c83dce6ab4dbc4e339decf38d8b5354aa7a13b97f451ce602739f3e441d24a"
     end
   end
 
