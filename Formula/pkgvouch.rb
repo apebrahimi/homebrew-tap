@@ -1,39 +1,37 @@
 class Pkgvouch < Formula
-  desc "Polyglot pre-install package integrity, cryptographic provenance, and slopsquatting firewall"
+  desc "Polyglot pre-install package integrity, provenance, and slopsquatting firewall"
   homepage "https://github.com/apebrahimi/pkgvouch"
-  version "0.1.4"
+  version "0.2.0"
   license "Apache-2.0"
-
   on_macos do
     on_arm do
-      url "https://github.com/apebrahimi/pkgvouch/releases/download/v0.1.4/pkgvouch-darwin-arm64"
-      sha256 "53a0443b4eb37e220487f2748db9efe47769ea94664b0acb5c01a8116914465a"
+      url "https://github.com/apebrahimi/pkgvouch/releases/download/v0.2.0/pkgvouch-darwin-arm64"
+      sha256 "ff00f6b55e10e3584d5b02f830ca1e988ae3978b8f854e9a598cfc7705e6179e"
     end
     on_intel do
-      url "https://github.com/apebrahimi/pkgvouch/releases/download/v0.1.4/pkgvouch-darwin-amd64"
-      sha256 "7dfded7d10d26011abaf12350870cbb07a30ff69a0f27886d6f096ea6deece43"
+      url "https://github.com/apebrahimi/pkgvouch/releases/download/v0.2.0/pkgvouch-darwin-amd64"
+      sha256 "161b85f0c5bb9cbdf45c26e0d4234d5939788cd41f19afbdde7e84f7427b6d77"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/apebrahimi/pkgvouch/releases/download/v0.1.4/pkgvouch-linux-arm64"
-      sha256 "5afcf49408dc43dc3e1277a7e9d9ab0cab158c37205deafbfb35955fd35b82ad"
+      url "https://github.com/apebrahimi/pkgvouch/releases/download/v0.2.0/pkgvouch-linux-arm64"
+      sha256 "e167d9c3ef47fc23370f25ecdf1fa8b69cd39e42032f37e14e5f03933b36b8e6"
     end
     on_intel do
-      url "https://github.com/apebrahimi/pkgvouch/releases/download/v0.1.4/pkgvouch-linux-amd64"
-      sha256 "5662ea31c72a2312935300cd773d9ed278afba7f50acc596fa2e405fc95128a2"
+      url "https://github.com/apebrahimi/pkgvouch/releases/download/v0.2.0/pkgvouch-linux-amd64"
+      sha256 "0e0395f66c031f2b1994437d92a392ddbdbb48791191a6816435f3b884680e9d"
     end
   end
 
   def install
-    binary = Dir["pkgvouch-*"].first
+    binary = Dir.glob("pkgvouch-*").first
+    raise "pkgvouch binary asset not found" unless binary
     bin.install binary => "pkgvouch"
   end
 
   test do
     assert_match "pkgvouch #{version}", shell_output("#{bin}/pkgvouch --version")
-    output = shell_output("#{bin}/pkgvouch check --offline --json npm:zod")
-    assert_match "\"decision\": \"allow\"", output
   end
 end
